@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Gestion Universitaire Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Principal */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-right: 10px;
+        }
+
+        .section-status {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .section-status i {
+            margin-right: 8px;
+        }
+
+        /* Setup Section */
+        .setup-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 50px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .setup-card h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-field label {
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-field input, .form-field select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-field input:focus, .form-field select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Cards List */
+        .groups-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .group-card {
+            background: #f8f9ff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .group-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .group-header h3 {
+            font-size: 18px;
+        }
+
+        .group-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .student-list {
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .student-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .student-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .student-info h4 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .student-info p {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn.delete {
+            color: #f44336;
+        }
+
+        .icon-btn.delete:hover {
+            background: #ffebee;
+        }
+
+        .icon-btn.edit {
+            color: #ff9800;
+        }
+
+        .icon-btn.edit:hover {
+            background: #fff3e0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #333;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            background: #4caf50;
+        }
+
+        .toast.error {
+            background: #f44336;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tabs {
+                justify-content: center;
+            }
+            
+            .groups-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <h1><i class="fas fa-graduation-cap"></i> Gestion Universitaire Pro</h1>
+        </div>
+        <div class="section-status" id="sectionStatusDisplay">
+            <i class="fas fa-building"></i> Aucune section
+        </div>
+    </div>
+
+    <!-- Setup Section -->
+    <div id="setupSection">
+        <div class="setup-card">
+            <h2><i class="fas fa-rocket"></i> Bienvenue!</h2>
+            <div class="input-group">
+                <label><i class="fas fa-tag"></i> Nom de la section</label>
+                <input type="text" id="sectionName" placeholder="Ex: GL1, Info1, RS1">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-chart-line"></i> Cycle d'étude</label>
+                <select id="cycleType">
+                    <option value="Ingénieur">🎓 Ingénieur (5 ans)</option>
+                    <option value="Licence">📘 Licence (3 ans)</option>
+                    <option value="Master">📚 Master (2 ans)</option>
+                    <option value="Doctorat">🔬 Doctorat (3 ans)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-users"></i> Nombre de groupes (1-5)</label>
+                <input type="number" id="nbGroupes" min="1" max="5" value="3">
+            </div>
+            <button class="btn btn-primary" onclick="createSection()">
+                <i class="fas fa-plus-circle"></i> Créer une nouvelle section
+            </button>
+            <hr style="margin: 20px 0; border-color: #e0e0e0;">
+            <div class="input-group">
+                <label><i class="fas fa-folder-open"></i> Ou charger une section existante</label>
+                <input type="text" id="loadSectionName" placeholder="Nom de la section à charger">
+            </div>
+            <button class="btn btn-secondary" onclick="loadSection()">
+                <i class="fas fa-upload"></i> Charger la section
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appSection" style="display: none;">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-building"></i>
+                <h3 id="statSectionName">-</h3>
+                <p>Section</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="statCycle">-</h3>
+                <p>Cycle</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-layer-group"></i>
+                <h3 id="statGroupes">0</h3>
+                <p>Groupes</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3 id="statEtudiants">0</h3>
+                <p>Étudiants</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('groupes')">
+                <i class="fas fa-layer-group"></i> Groupes & Étudiants
+            </button>
+            <button class="tab-btn" onclick="switchTab('ajouter')">
+                <i class="fas fa-user-plus"></i> Ajouter
+            </button>
+            <button class="tab-btn" onclick="switchTab('notes')">
+                <i class="fas fa-chart-simple"></i> Notes & Moyennes
+            </button>
+            <button class="tab-btn" onclick="switchTab('semestres')">
+                <i class="fas fa-calendar-alt"></i> Semestres
+            </button>
+            <button class="tab-btn" onclick="switchTab('recherche')">
+                <i class="fas fa-search"></i> Recherche
+            </button>
+        </div>
+
+        <!-- Tab: Groupes -->
+        <div id="tabGroupes" class="tab-content active">
+            <div id="groupsList"></div>
+        </div>
+
+        <!-- Tab: Ajouter -->
+        <div id="tabAjouter" class="tab-content">
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-user-graduate"></i> Ajouter un nouvel étudiant</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-id-card"></i> ID</label>
+                    <input type="text" id="addId" placeholder="Ex: 2024001">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-user"></i> Nom</label>
+                    <input type="text" id="addNom" placeholder="Nom">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-user"></i> Prénom</label>
+                    <input type="text" id="addPrenom" placeholder="Prénom">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="addEmail" placeholder="email@exemple.com">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-calendar"></i> Date naissance</label>
+                    <input type="date" id="addDateNaissance">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-layer-group"></i> Groupe</label>
+                    <select id="addGroupe"></select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="ajouterEtudiant()" style="width: auto; padding: 12px 30px;">
+                <i class="fas fa-save"></i> Ajouter l'étudiant
+            </button>
+            
+            <hr style="margin: 30px 0;">
+            
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-plus-circle"></i> Ajouter un nouveau groupe</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-tag"></i> Nom du groupe</label>
+                    <input type="text" id="newGroupeName" placeholder="Ex: G4, Info2">
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="ajouterGroupe()" style="width: auto;">
+                <i class="fas fa-plus"></i> Créer le groupe
+            </button>
+        </div>
+
+        <!-- Tab: Notes -->
+        <div id="tabNotes" class="tab-content">
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-edit"></i> Gestion des notes</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-user"></i> Étudiant</label>
+                    <select id="noteEtudiant"></select>
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-book"></i> Module</label>
+                    <input type="text" id="noteModule" placeholder="Nom du module">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-chart-line"></i> Type de note</label>
+                    <select id="noteType">
+                        <option value="td">TD</option>
+                        <option value="tp">TP</option>
+                        <option value="exam">Examen</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-star"></i> Note (0-20)</label>
+                    <input type="number" id="noteValue" min="0" max="20" step="0.5">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="saisirNote()" style="width: auto;">
+                <i class="fas fa-save"></i> Enregistrer la note
+            </button>
+            
+            <hr style="margin: 30px 0;">
+            
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-calculator"></i> Calculer la moyenne</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-user"></i> Étudiant</label>
+                    <select id="moyenneEtudiant"></select>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="calculerMoyenne()" style="width: auto;">
+                <i class="fas fa-chart-simple"></i> Afficher le relevé
+            </button>
+        </div>
+
+        <!-- Tab: Semestres -->
+        <div id="tabSemestres" class="tab-content">
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-calendar-alt"></i> Gestion des semestres</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-hashtag"></i> Numéro du semestre</label>
+                    <input type="number" id="semestreNum" min="1" max="10" placeholder="1-10">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-book"></i> Nom du module</label>
+                    <input type="text" id="moduleName" placeholder="Ex: Programmation Java">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="ajouterModuleSemestre()" style="width: auto;">
+                <i class="fas fa-plus"></i> Ajouter module au semestre
+            </button>
+            <button class="btn btn-secondary" onclick="listerModulesSemestre()" style="width: auto;">
+                <i class="fas fa-list"></i> Lister les modules
+            </button>
+        </div>
+
+        <!-- Tab: Recherche -->
+        <div id="tabRecherche" class="tab-content">
+            <h3 style="color:#333; margin-bottom:20px"><i class="fas fa-search"></i> Rechercher un étudiant</h3>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-key"></i> Critère (ID, Nom, Prénom, Email)</label>
+                    <input type="text" id="searchCritere" placeholder="Ex: Sophie ou 2024001">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="rechercherEtudiant()">
+                <i class="fas fa-search"></i> Rechercher
+            </button>
+            <div id="searchResult" style="margin-top: 20px;"></div>
+        </div>
+
+        <!-- Actions -->
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+            <button class="btn btn-primary" onclick="sauvegarder()">
+                <i class="fas fa-save"></i> Sauvegarder
+            </button>
+            <button class="btn btn-secondary" onclick="exporterPDF()">
+                <i class="fas fa-file-pdf"></i> Exporter PDF
+            </button>
+            <button class="btn btn-secondary" onclick="nouvelleSection()">
+                <i class="fas fa-plus"></i> Nouvelle section
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle"></h3>
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage"></span>
+</div>
+
+<script>
+// ==================== DONNÉES ====================
+let section = null;
+
+// ==================== CLASSES ====================
+class Etudiant {
+    constructor(id, nom, prenom, email, dateNaissance) {
+        this.id = id;
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
+        this.dateNaissance = dateNaissance;
+        this.modules = [];
+    }
+}
+
+class Module {
+    constructor(nom) {
+        this.nom = nom;
+        this.td = null;
+        this.tp = null;
+        this.exam = null;
+    }
+    
+    calculerCC() {
+        if (this.td === null && this.tp === null) return null;
+        let tdVal = this.td !== null ? this.td : 0;
+        let tpVal = this.tp !== null ? this.tp : 0;
+        return (tdVal + tpVal) / 2;
+    }
+    
+    calculerMoyenne() {
+        if (this.exam === null) return null;
+        let cc = this.calculerCC();
+        let ccVal = cc !== null ? cc : 0;
+        return (ccVal * 0.4) + (this.exam * 0.6);
+    }
+}
+
+class Semestre {
+    constructor(numero) {
+        this.numero = numero;
+        this.modules = [];
+    }
+}
+
+// ==================== UTILS ====================
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    toast.className = `toast ${type}`;
+    toastMessage.innerHTML = message;
+    toast.style.display = 'flex';
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+function showModal(title, content) {
+    document.getElementById('modalTitle').innerHTML = title;
+    document.getElementById('modalBody').innerHTML = content;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+
+function updateStats() {
+    if (!section) return;
+    document.getElementById('statSectionName').innerHTML = section.nom;
+    document.getElementById('statCycle').innerHTML = section.cycleType;
+    let nbGroupes = Object.keys(section.groupes).length;
+    document.getElementById('statGroupes').innerHTML = nbGroupes;
+    let total = 0;
+    for (let g in section.groupes) {
+        total += section.groupes[g].length;
+    }
+    document.getElementById('statEtudiants').innerHTML = total;
+    document.getElementById('sectionStatusDisplay').innerHTML = `<i class="fas fa-building"></i> ${section.nom} - ${section.cycleType}`;
+}
+
+function updateSelects() {
+    let groupeSelect = document.getElementById('addGroupe');
+    let noteEtudiant = document.getElementById('noteEtudiant');
+    let moyenneEtudiant = document.getElementById('moyenneEtudiant');
+    
+    if (groupeSelect) {
+        groupeSelect.innerHTML = '';
+        for (let g in section.groupes) {
+            groupeSelect.innerHTML += `<option value="${g}">${g}</option>`;
+        }
+    }
+    
+    if (noteEtudiant || moyenneEtudiant) {
+        let options = '<option value="">-- Choisir un étudiant --</option>';
+        for (let g in section.groupes) {
+            section.groupes[g].forEach(e => {
+                options += `<option value="${e.id}">${e.prenom} ${e.nom} (${e.id})</option>`;
+            });
+        }
+        if (noteEtudiant) noteEtudiant.innerHTML = options;
+        if (moyenneEtudiant) moyenneEtudiant.innerHTML = options;
+    }
+}
+
+function displayGroups() {
+    let container = document.getElementById('groupsList');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    if (Object.keys(section.groupes).length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><p>Aucun groupe créé</p></div>';
+        return;
+    }
+    
+    let groupsHtml = '<div class="groups-container">';
+    for (let g in section.groupes) {
+        groupsHtml += `
+            <div class="group-card">
+                <div class="group-header">
+                    <h3><i class="fas fa-users"></i> ${g}</h3>
+                    <span class="group-badge">${section.groupes[g].length}/30 étudiants</span>
+                </div>
+                <div class="student-list">
+        `;
+        
+        if (section.groupes[g].length === 0) {
+            groupsHtml += '<div class="empty-state" style="padding: 30px;"><i class="fas fa-user-slash"></i><p>Aucun étudiant</p></div>';
+        } else {
+            section.groupes[g].forEach(e => {
+                groupsHtml += `
+                    <div class="student-item">
+                        <div class="student-info">
+                            <h4>${e.prenom} ${e.nom}</h4>
+                            <p>ID: ${e.id} | Email: ${e.email}</p>
+                        </div>
+                        <div class="student-actions">
+                            <button class="icon-btn edit" onclick="showStudentNotes('${e.id}')">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                            <button class="icon-btn delete" onclick="supprimerEtudiant('${e.id}', '${g}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        groupsHtml += `
+                </div>
+            </div>
+        `;
+    }
+    groupsHtml += '</div>';
+    container.innerHTML = groupsHtml;
+}
+
+function showStudentNotes(etudiantId) {
+    let etudiant = null;
+    for (let g in section.groupes) {
+        etudiant = section.groupes[g].find(e => e.id === etudiantId);
+        if (etudiant) break;
+    }
+    
+    if (!etudiant) return;
+    
+    let content = `<div style="color:#333">`;
+    content += `<h4>${etudiant.prenom} ${etudiant.nom}</h4>`;
+    content += `<p><strong>ID:</strong> ${etudiant.id}</p>`;
+    content += `<hr>`;
+    
+    if (etudiant.modules.length === 0) {
+        content += `<p>Aucun module enregistré</p>`;
+    } else {
+        etudiant.modules.forEach(m => {
+            content += `<div style="margin:10px 0; padding:10px; background:#f5f5f5; border-radius:8px;">`;
+            content += `<strong>${m.nom}</strong><br>`;
+            content += `TD: ${m.td !== null ? m.td : 'N/A'} | TP: ${m.tp !== null ? m.tp : 'N/A'} | Exam: ${m.exam !== null ? m.exam : 'N/A'}<br>`;
+            let moyenne = m.calculerMoyenne();
+            if (moyenne !== null) {
+                content += `<span style="color:#4caf50">Moyenne: ${moyenne.toFixed(2)}/20</span>`;
+            } else {
+                content += `<span style="color:#ff9800">Notes incomplètes</span>`;
+            }
+            content += `</div>`;
+        });
+    }
+    content += `</div>`;
+    showModal(`📊 Relevé de notes - ${etudiant.prenom} ${etudiant.nom}`, content);
+}
+
+function supprimerEtudiant(id, groupe) {
+    if (confirm('Supprimer cet étudiant ?')) {
+        let index = section.groupes[groupe].findIndex(e => e.id === id);
+        if (index !== -1) {
+            section.groupes[groupe].splice(index, 1);
+            displayGroups();
+            updateStats();
+            updateSelects();
+            sauvegarder();
+            showToast('Étudiant supprimé avec succès', 'success');
+        }
+    }
+}
+
+function ajouterGroupe() {
+    let nom = document.getElementById('newGroupeName').value;
+    if (!nom) {
+        showToast('Veuillez entrer un nom de groupe', 'error');
+        return;
+    }
+    if (section.groupes[nom]) {
+        showToast('Ce groupe existe déjà', 'error');
+        return;
+    }
+    section.groupes[nom] = [];
+    document.getElementById('newGroupeName').value = '';
+    displayGroups();
+    updateStats();
+    updateSelects();
+    sauvegarder();
+    showToast(`Groupe ${nom} créé avec succès`, 'success');
+}
+
+function ajouterEtudiant() {
+    let groupe = document.getElementById('addGroupe').value;
+    let id = document.getElementById('addId').value;
+    let nom = document.getElementById('addNom').value;
+    let prenom = document.getElementById('addPrenom').value;
+    let email = document.getElementById('addEmail').value;
+    let dateNaissance = document.getElementById('addDateNaissance').value;
+    
+    if (!groupe || !id || !nom || !prenom || !email) {
+        showToast('Tous les champs sont obligatoires', 'error');
+        return;
+    }
+    if (!email.includes('@')) {
+        showToast('Email invalide', 'error');
+        return;
+    }
+    if (!section.groupes[groupe]) {
+        showToast('Groupe non trouvé', 'error');
+        return;
+    }
+    if (section.groupes[groupe].length >= 30) {
+        showToast('Groupe plein (30 étudiants max)', 'error');
+        return;
+    }
+    if (section.groupes[groupe].find(e => e.id === id)) {
+        showToast('ID déjà existant', 'error');
+        return;
+    }
+    
+    let etudiant = new Etudiant(id, nom, prenom, email, dateNaissance);
+    section.groupes[groupe].push(etudiant);
+    
+    document.getElementById('addId').value = '';
+    document.getElementById('addNom').value = '';
+    document.getElementById('addPrenom').value = '';
+    document.getElementById('addEmail').value = '';
+    document.getElementById('addDateNaissance').value = '';
+    
+    displayGroups();
+    updateStats();
+    updateSelects();
+    sauvegarder();
+    showToast(`Étudiant ${prenom} ${nom} ajouté avec succès`, 'success');
+}
+
+function saisirNote() {
+    let etudiantId = document.getElementById('noteEtudiant').value;
+    let moduleNom = document.getElementById('noteModule').value;
+    let typeNote = document.getElementById('noteType').value;
+    let note = parseFloat(document.getElementById('noteValue').value);
+    
+    if (!etudiantId || !moduleNom || isNaN(note)) {
+        showToast('Tous les champs sont obligatoires', 'error');
+        return;
+    }
+    if (note < 0 || note > 20) {
+        showToast('Note doit être entre 0 et 20', 'error');
+        return;
+    }
+    
+    let etudiant = null;
+    for (let g in section.groupes) {
+        etudiant = section.groupes[g].find(e => e.id === etudiantId);
+        if (etudiant) break;
+    }
+    
+    if (!etudiant) {
+        showToast('Étudiant non trouvé', 'error');
+        return;
+    }
+    
+    let module = etudiant.modules.find(m => m.nom === moduleNom);
+    if (!module) {
+        module = new Module(moduleNom);
+        etudiant.modules.push(module);
+    }
+    
+    if (typeNote === 'td') module.td = note;
+    else if (typeNote === 'tp') module.tp = note;
+    else if (typeNote === 'exam') module.exam = note;
+    
+    document.getElementById('noteModule').value = '';
+    document.getElementById('noteValue').value = '';
+    
+    sauvegarder();
+    showToast(`Note ${note}/20 en ${moduleNom} enregistrée`, 'success');
+}
+
+function calculerMoyenne() {
+    let etudiantId = document.getElementById('moyenneEtudiant').value;
+    if (!etudiantId) {
+        showToast('Veuillez choisir un étudiant', 'error');
+        return;
+    }
+    
+    let etudiant = null;
+    for (let g in section.groupes) {
+        etudiant = section.groupes[g].find(e => e.id === etudiantId);
+        if (etudiant) break;
+    }
+    
+    if (!etudiant) {
+        showToast('Étudiant non trouvé', 'error');
+        return;
+    }
+    
+    let content = `<div style="color:#333">`;
+    content += `<h3>${etudiant.prenom} ${etudiant.nom}</h3>`;
+    content += `<p><strong>ID:</strong> ${etudiant.id}</p>`;
+    content += `<hr>`;
+    
+    let totalMoyenne = 0;
+    let nbModules = 0;
+    
+    if (etudiant.modules.length === 0) {
+        content += `<p>Aucune note enregistrée</p>`;
+    } else {
+        etudiant.modules.forEach(m => {
+            let moyenne = m.calculerMoyenne();
+            content += `<div style="margin:10px 0; padding:10px; background:#f5f5f5; border-radius:8px;">`;
+            content += `<strong>${m.nom}</strong><br>`;
+            if (moyenne !== null) {
+                content += `<span style="color:#4caf50; font-size:18px;">Moyenne: ${moyenne.toFixed(2)}/20</span>`;
+                totalMoyenne += moyenne;
+                nbModules++;
+            } else {
+                content += `<span style="color:#ff9800;">Notes incomplètes</span>`;
+            }
+            content += `</div>`;
+        });
+        
+        if (nbModules > 0) {
+            let generale = totalMoyenne / nbModules;
+            content += `<hr><div style="text-align:center; margin-top:15px;">`;
+            content += `<h3 style="color:#667eea">Moyenne générale: ${generale.toFixed(2)}/20</h3>`;
+            content += `</div>`;
+        }
+    }
+    content += `</div>`;
+    
+    showModal(`📊 Relevé de notes - ${etudiant.prenom} ${etudiant.nom}`, content);
+}
+
+function ajouterModuleSemestre() {
+    if (!section.semestres) section.semestres = {};
+    
+    let num = parseInt(document.getElementById('semestreNum').value);
+    let moduleNom = document.getElementById('moduleName').value;
+    
+    if (isNaN(num) || !moduleNom) {
+        showToast('Veuillez remplir tous les champs', 'error');
+        return;
+    }
+    
+    if (!section.semestres[num]) {
+        section.semestres[num] = new Semestre(num);
+    }
+    
+    if (!section.semestres[num].modules.includes(moduleNom)) {
+        section.semestres[num].modules.push(moduleNom);
+        showToast(`Module "${moduleNom}" ajouté au semestre ${num}`, 'success');
+        sauvegarder();
+    } else {
+        showToast('Module déjà existant dans ce semestre', 'error');
+    }
+    
+    document.getElementById('moduleName').value = '';
+}
+
+function listerModulesSemestre() {
+    if (!section.semestres || Object.keys(section.semestres).length === 0) {
+        showToast('Aucun semestre créé', 'error');
+        return;
+    }
+    
+    let content = `<div style="color:#333">`;
+    for (let num in section.semestres) {
+        content += `<h3>Semestre ${num}</h3>`;
+        if (section.semestres[num].modules.length === 0) {
+            content += `<p>Aucun module</p>`;
+        } else {
+            content += `<ul>`;
+            section.semestres[num].modules.forEach(m => {
+                content += `<li>${m}</li>`;
+            });
+            content += `</ul>`;
+        }
+        content += `<hr>`;
+    }
+    content += `</div>`;
+    showModal('📚 Liste des modules par semestre', content);
+}
+
+function rechercherEtudiant() {
+    let critere = document.getElementById('searchCritere').value.toLowerCase();
+    let resultDiv = document.getElementById('searchResult');
+    
+    if (!critere) {
+        showToast('Entrez un critère de recherche', 'error');
+        return;
+    }
+    
+    let found = null;
+    let groupeNom = '';
+    
+    for (let g in section.groupes) {
+        let e = section.groupes[g].find(s => 
+            s.id === critere ||
+            s.nom.toLowerCase() === critere ||
+            s.prenom.toLowerCase() === critere ||
+            s.email.toLowerCase() === critere
+        );
+        if (e) {
+            found = e;
+            groupeNom = g;
+            break;
+        }
+    }
+    
+    if (found) {
+        resultDiv.innerHTML = `
+            <div style="background:#f0f0f0; padding:20px; border-radius:15px;">
+                <h3 style="color:#667eea"><i class="fas fa-user-check"></i> Étudiant trouvé</h3>
+                <p><strong>ID:</strong> ${found.id}</p>
+                <p><strong>Nom:</strong> ${found.prenom} ${found.nom}</p>
+                <p><strong>Email:</strong> ${found.email}</p>
+                <p><strong>Date naissance:</strong> ${found.dateNaissance || 'Non renseignée'}</p>
+                <p><strong>Groupe:</strong> ${groupeNom}</p>
+            </div>
+        `;
+    } else {
+        resultDiv.innerHTML = `
+            <div style="background:#fff3e0; padding:20px; border-radius:15px; color:#ff9800;">
+                <i class="fas fa-user-slash"></i> Aucun étudiant trouvé avec: "${critere}"
+            </div>
+        `;
+    }
+}
+
+function sauvegarder() {
+    localStorage.setItem(section.nom, JSON.stringify(section));
+    showToast('Sauvegarde réussie', 'success');
+}
+
+function exporterPDF() {
+    let content = `=== GESTION UNIVERSITAIRE ===\n`;
+    content += `Section: ${section.nom}\n`;
+    content += `Cycle: ${section.cycleType}\n`;
+    content += `==========================\n\n`;
+    
+    for (let g in section.groupes) {
+        content += `Groupe ${g} (${section.groupes[g].length} étudiants):\n`;
+        section.groupes[g].forEach(e => {
+            content += `  - ${e.prenom} ${e.nom} (${e.id})\n`;
+        });
+        content += `\n`;
+    }
+    
+    let blob = new Blob([content], {type: 'text/plain'});
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${section.nom}_export.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Exportation terminée', 'success');
+}
+
+function nouvelleSection() {
+    if (confirm('Créer une nouvelle section ? Les données non sauvegardées seront perdues.')) {
+        location.reload();
+    }
+}
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function createSection() {
+    let nom = document.getElementById('sectionName').value;
+    let cycleType = document.getElementById('cycleType').value;
+    let nbGroupes = parseInt(document.getElementById('nbGroupes').value);
+    
+    if (!nom) {
+        showToast('Veuillez entrer un nom de section', 'error');
+        return;
+    }
+    
+    section = {
+        nom: nom,
+        cycleType: cycleType,
+        groupes: {},
+        semestres: {}
+    };
+    
+    // Créer les groupes
+    for (let i = 1; i <= nbGroupes; i++) {
+        section.groupes[`G${i}`] = [];
+    }
+    
+    // Créer les semestres selon le cycle
+    let nbSemestres = 10;
+    if (cycleType === 'Licence') nbSemestres = 6;
+    else if (cycleType === 'Master') nbSemestres = 4;
+    else if (cycleType === 'Doctorat') nbSemestres = 6;
+    
+    for (let i = 1; i <= nbSemestres; i++) {
+        section.semestres[i] = new Semestre(i);
+    }
+    
+    document.getElementById('setupSection').style.display = 'none';
+    document.getElementById('appSection').style.display = 'block';
+    
+    updateStats();
+    updateSelects();
+    displayGroups();
+    sauvegarder();
+    
+    showToast(`Section ${nom} créée avec succès!`, 'success');
+}
+
+function loadSection() {
+    let nom = document.getElementById('loadSectionName').value;
+    let data = localStorage.getItem(nom);
+    
+    if (!data) {
+        showToast('Section non trouvée', 'error');
+        return;
+    }
+    
+    section = JSON.parse(data);
+    
+    // Recréer les instances des classes
+    for (let g in section.groupes) {
+        section.groupes[g].forEach(e => {
+            e.modules = e.modules || [];
+        });
+    }
+    section.semestres = section.semestres || {};
+    
+    document.getElementById('setupSection').style.display = 'none';
+    document.getElementById('appSection').style.display = 'block';
+    
+    updateStats();
+    updateSelects();
+    displayGroups();
+    
+    showToast(`Section ${nom} chargée avec succès!`, 'success');
+}
+
+// Export global functions
+window.createSection = createSection;
+window.loadSection = loadSection;
+window.ajouterGroupe = ajouterGroupe;
+window.ajouterEtudiant = ajouterEtudiant;
+window.saisirNote = saisirNote;
+window.calculerMoyenne = calculerMoyenne;
+window.ajouterModuleSemestre = ajouterModuleSemestre;
+window.listerModulesSemestre = listerModulesSemestre;
+window.rechercherEtudiant = rechercherEtudiant;
+window.sauvegarder = sauvegarder;
+window.exporterPDF = exporterPDF;
+window.nouvelleSection = nouvelleSection;
+window.switchTab = switchTab;
+window.showStudentNotes = showStudentNotes;
+window.supprimerEtudiant = supprimerEtudiant;
+window.closeModal = closeModal;
+</script>
+</body>
+</html>
